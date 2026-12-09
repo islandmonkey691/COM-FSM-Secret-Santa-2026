@@ -41,18 +41,18 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 .delivery-option span{display:grid;gap:4px}.delivery-option b{font-size:14px;color:var(--green)}
 .delivery-option small{font-size:12px;line-height:1.45;color:var(--muted);font-weight:normal}
 .email-field{margin-top:10px;padding:13px;border-radius:12px;background:#f7f4eb;border:1px solid var(--line)}
-.field-note{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:8px 0 0}
+.field-note{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:8px 0 0}\n.privacy-note{margin:20px auto 0;padding:17px 19px;max-width:900px;border:1px solid #eadfce;border-radius:14px;background:#fffdf8;color:#45564b;font:13px/1.65 Arial,sans-serif}.privacy-note b{color:#123c2d}
 .hidden{display:none!important}
 </style>
 </head>
 <body>
 <header><a class="admin-top" href="admin.html" aria-label="Open administrator dashboard">🔐 Admin</a><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>Island Christmas Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><div class="countdown" id="christmasCountdown" role="status" aria-live="polite">🎄 <strong>—</strong> DAYS UNTIL CHRISTMAS EVE</div><br><button class="hero-cta" id="showLetterButton" type="button" aria-controls="send-letter" aria-expanded="false">✉️ Send a Christmas Letter</button></header>
 <main class="wrap">
-<div class="intro">💌 <b>Share the Joy of Christmas!</b><br>Christmas is a season of kindness, love, and giving. Send a heartfelt letter, share a little encouragement, or surprise someone with a thoughtful Christmas wish. A few kind words can brighten someone's day and make this holiday season even more special.<span class="closing">Every letter is reviewed by Student Life before it appears on the Christmas wall. Approved envelopes hold a little Christmas magic, waiting to be discovered on Christmas Eve. ❤️<br>Let kindness be your gift, and let the Christmas spirit bring us closer together! ✨</span></div>
+<div class="intro">💌 <b>Share the Joy of Christmas!</b><br>Christmas is a season of kindness, love, and giving. Send a heartfelt letter, share a little encouragement, or surprise someone with a thoughtful Christmas wish. A few kind words can brighten someone's day and make this holiday season even more special.<span class="closing">Every letter is reviewed by an administrator before approval and publication. Approved envelopes hold a little Christmas magic, waiting to be discovered on Christmas Eve. ❤️<br>Let kindness be your gift, and let the Christmas spirit bring us closer together! ✨</span></div>
 <div class="columns">
 <section class="panel" id="send-letter">
 <h2>✉️ Send a Letter</h2>
-<p class="muted">Write your Christmas message, then choose how you'd like your letter delivered. Every submission is reviewed by Student Life first.</p>
+<p class="muted">Write your Christmas message, then choose how you'd like your letter delivered. Every submission is reviewed by an administrator first.</p>
 <form id="letterForm">
 <label for="senderName">Your name (sender)</label>
 <input id="senderName" maxlength="120" autocomplete="name" required placeholder="Your first and last name">
@@ -67,7 +67,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <div id="recipientEmailWrap" class="email-field hidden">
 <label for="recipientEmail">Recipient's email address</label>
 <input id="recipientEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com">
-<p class="field-note">🔒 This email address is private. It will only be visible to authorized administrators and will never appear on the public wall.</p>
+<p class="field-note">🔒 This email address is stored separately and is not visible to administrators or the public.</p>
 </div>
 <label for="subject">Letter title</label>
 <input id="subject" maxlength="120" value="A Christmas Wish" required>
@@ -85,7 +85,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <div id="openedLetter"></div>
 </section>
 </div>
-<div class="foot">Island Christmas Secret Santa · 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️<br><a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">Admin</a></div>
+<div class="foot">Island Christmas Secret Santa · 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️<br><a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">Admin</a></div>\n<div class="privacy-note"><b>🔒 Privacy, Safety & Data Protection</b><br>Every letter is reviewed by an administrator before approval and publication to help prevent unlawful or harmful content, including bullying, threats, violence, harassment, and inappropriate language. Personal names and email addresses are stored separately and remain hidden from both administrators and the public. A sender’s name will only be revealed publicly if the sender explicitly gives permission. Recipient names are never displayed publicly. All collected data will be automatically deleted after the published retention date.</div>
 </main>
 <script>
 const SUPABASE_URL='https://jtqxhyesqzjexdvbqian.supabase.co';
@@ -142,12 +142,12 @@ $('letterForm').addEventListener('submit',async event=>{
  if(message.length>3000){setStatus('formStatus','Please keep your letter under 3,000 characters.','error');return;}
  $('sendButton').disabled=true;setStatus('formStatus','Submitting your Christmas letter for review…');
  const payload={sender_name,recipient_name,subject,message,reveal_sender,delivery_mode,recipient_email:delivery_mode==='public'?null:recipient_email};
- const {error}=await db.from('santa_guest_letters').insert(payload);
+ const {error}=await db.rpc('submit_santa_guest_letter',{p_sender_name:sender_name,p_recipient_name:recipient_name,p_subject:subject,p_message:message,p_reveal_sender:reveal_sender,p_delivery_mode:delivery_mode,p_recipient_email:delivery_mode==='public'?null:recipient_email});
  $('sendButton').disabled=false;
  if(error){setStatus('formStatus','Your letter could not be submitted: '+error.message,'error');return;}
  $('letterForm').reset();$('subject').value='A Christmas Wish';updateDeliveryFields();
  const deliveryText=delivery_mode==='public'?'Your letter will be considered for the public Christmas wall.':delivery_mode==='private'?'Your private email delivery preference and address have been saved securely.':'Your public wall and private email delivery preferences have been saved securely.';
- setStatus('formStatus','Your letter is pending Student Life review. '+deliveryText+' Email sending is not active yet. Thank you for sharing Christmas kindness! 🎄','ok');
+ setStatus('formStatus','Your letter is pending administrator review. '+deliveryText+' Email sending is not active yet. Thank you for sharing Christmas kindness! 🎄','ok');
  await loadEnvelopes();
 });
 async function loadEnvelopes(){
@@ -155,7 +155,7 @@ async function loadEnvelopes(){
  const {data,error}=await db.from('santa_guest_envelopes').select('id,recipient_name,created_at,opens_at').order('created_at',{ascending:false});
  if(error){setStatus('wallStatus','The envelope wall is temporarily unavailable. Please try refreshing.','error');return;}
  const host=$('envelopes');host.innerHTML='';$('totalLetters').textContent=String(data?.length||0);$('sealedLetters').textContent=String(unlocked()?0:(data?.length||0));$('openingDate').textContent=unlocked()?'Open now':'Dec 24';
- if(!data||data.length===0){setStatus('wallStatus','No approved letters yet. Send a little Christmas joy and it will appear after Student Life review! 🎁');host.innerHTML='<div class="empty">Your first approved envelope will appear here after review.</div>';return;}
+ if(!data||data.length===0){setStatus('wallStatus','No approved letters yet. Send a little Christmas joy and it will appear after administrator review! 🎁');host.innerHTML='<div class="empty">Your first approved envelope will appear here after review.</div>';return;}
  setStatus('wallStatus',unlocked()?'Your Christmas letters are ready to open!':data.length+' little Christmas surprises are waiting safely sealed.');
  data.forEach((item,index)=>{
   const button=document.createElement('button');button.type='button';button.className='envelope';button.disabled=!unlocked();
