@@ -54,10 +54,10 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <h2>✉️ Send a Letter</h2>
 <p class="muted">Write your Christmas message, then choose how you'd like your letter delivered. Every submission is reviewed by an administrator first.</p>
 <form id="letterForm">
-<label for="senderName">Your name (sender)</label>
-<input id="senderName" maxlength="120" autocomplete="name" required placeholder="Your first and last name">
-<label for="recipientName">To — recipient's name</label>
-<input id="recipientName" maxlength="120" required placeholder="Who is this letter for?">
+<label for="senderName">Your nickname (sender)</label>
+<input id="senderName" maxlength="120" autocomplete="name" required placeholder="Choose a nickname to use">
+<label for="recipientName">Recipient's nickname</label>
+<input id="recipientName" maxlength="120" required placeholder="Enter the nickname they use">
 <label for="deliveryMode">How should your letter be delivered?</label>
 <div class="delivery-options" role="radiogroup" aria-label="Letter delivery method">
 <label class="delivery-option"><input type="radio" name="deliveryMode" value="public" checked><span><b>🌟 Public Wall</b><small>Display a sealed envelope on the Christmas wall.</small></span></label>
@@ -73,7 +73,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <input id="subject" maxlength="120" value="A Christmas Wish" required>
 <label for="message">Your Christmas letter</label>
 <textarea id="message" maxlength="3000" required placeholder="Write a kind note, a Christmas wish, or a few words to brighten someone's day…"></textarea>
-<label class="check"><input id="revealSender" type="checkbox"><span><b>Reveal my name on Christmas Eve.</b><br>For Public Wall or Both, your name can appear on the public card when it opens. Otherwise, you remain “Secret Santa.”</span></label>
+<label class="check"><input id="revealSender" type="checkbox"><span><b>Show my nickname on the public letter.</b><br>For Public Wall or Both, your nickname can appear when the letter opens. If unchecked, the letter stays from “Secret Santa.”</span></label>
 <p class="field-note">🎁 All letters stay private while pending review. Email delivery is being prepared; choosing an email option saves your preference but does not send or schedule an email yet.</p>
 <div class="actions"><button class="primary" id="sendButton" type="submit">Submit for Review 🎁</button><button class="secondary" id="cancelLetterButton" type="button">Close</button></div>
 <div id="formStatus" class="status" role="status" aria-live="polite"></div>
@@ -85,7 +85,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <div id="openedLetter"></div>
 </section>
 </div>
-<div class="foot">Island Christmas Secret Santa · 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️<br><a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">Admin</a></div>\n<div class="privacy-note"><b>🔒 Privacy, Safety & Data Protection</b><br>Every letter is reviewed by an administrator before approval and publication to help prevent unlawful or harmful content, including bullying, threats, violence, harassment, and inappropriate language. Personal names and email addresses are stored separately and remain hidden from both administrators and the public. A sender’s name will only be revealed publicly if the sender explicitly gives permission. Recipient names are never displayed publicly. The automatic deletion date and schedule will be confirmed and published here before the retention deadline.</div>
+<div class="foot">Island Christmas Secret Santa · 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️<br><a href="admin.html" style="color:inherit;opacity:.7;text-decoration:none">Admin</a></div>\n<div class="privacy-note"><b>🔒 Privacy, Safety & Data Protection</b><br>Every letter is reviewed by an administrator before approval and publication to help prevent unlawful or harmful content, including bullying, threats, violence, harassment, and inappropriate language. For Public Wall or Both, use nicknames: the recipient’s nickname appears on the envelope and letter, and the sender’s nickname appears only if the sender opts in. For Private Email, nicknames are not displayed on the public wall. Email addresses and private contact details are stored separately and are hidden from administrators and the public. The automatic deletion date and schedule will be confirmed and published here before the retention deadline.</div>
 </main>
 <script>
 const SUPABASE_URL='https://jtqxhyesqzjexdvbqian.supabase.co';
