@@ -15,7 +15,7 @@ label{display:block;font-size:12px;font-weight:bold;color:#45564b;margin-top:12p
 button,.btn{border:0;border-radius:999px;padding:11px 16px;font-weight:bold;cursor:pointer;font-size:13px}.primary{background:var(--green);color:white}.approve{background:#e1f1e5;color:#17603a}.reject{background:#f8e5e4;color:#9d3035}.neutral{background:#f0e7d8;color:var(--green)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:13px;line-height:1.5;margin-top:12px;color:#58695e}.error{color:#a12b32}.ok{color:#1b6947}
 .topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.badge{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:bold;background:#f2eadb;color:#80632e}.badge.approved{background:#e1f1e5;color:#17603a}.badge.rejected{background:#f8e5e4;color:#9d3035}
-.letter{margin-top:13px}.letter h3{font: bold 18px Georgia,serif;color:var(--green);margin:12px 0}.meta{font-size:12px;color:#8c3036;line-height:1.7;font-weight:bold}.letterbody{font:14px/1.7 Arial;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffaf0;border-radius:10px;padding:13px;margin-top:10px}
+.letter{margin-top:13px}.letter-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;padding:3px 0;outline:none}.letter-toggle:focus-visible{border-radius:8px;box-shadow:0 0 0 3px #d6ad5c}.letter-summary{min-width:0}.letter-summary strong{display:block;color:var(--green);font: bold 17px Georgia,serif;margin:7px 0}.letter-summary span{display:block;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.letter-details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.letter h3{font: bold 18px Georgia,serif;color:var(--green);margin:12px 0}.meta{font-size:12px;color:#8c3036;line-height:1.7;font-weight:bold}.letterbody{font:14px/1.7 Arial;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffaf0;border-radius:10px;padding:13px;margin-top:10px}
 a{color:#e8d39e}.hidden{display:none!important}
 /* Keep the administrator sign-in clean and easy to use. */
 #loginPanel{max-width:520px;margin:34px auto;padding:26px}
@@ -132,14 +132,14 @@ async function loadLetters(){
  if(!rows.length){host.innerHTML='<div class="muted" style="padding:22px;text-align:center">No letters have been submitted yet.</div>';status('dashStatus','You are all caught up.');return;}
  host.innerHTML=rows.map(row=>{
   const state=row.moderation_status||'pending';
-  return '<article class="letter" data-id="'+esc(row.id)+'"><div class="topline"><span class="badge '+state+'">'+state.toUpperCase()+'</span><span class="muted">'+new Date(row.created_at).toLocaleString()+'</span></div>'+
-  '<div class="meta">FROM (PRIVATE): '+esc(row.sender_name)+' · Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</div>'+
+  return '<article class="letter" data-id="'+esc(row.id)+'"><div class="letter-toggle" role="button" tabindex="0" aria-expanded="false"><div class="letter-summary"><span class="badge '+state+'">'+state.toUpperCase()+'</span><strong>'+esc(row.subject||'Untitled letter')+'</strong><span>To: '+esc(row.recipient_name)+' · From: '+esc(row.sender_name)+' (private)</span></div><span class="muted toggle-label">＋ View full letter</span></div>'+
+  '<div class="letter-details hidden"><div class="topline"><span class="muted">Submitted '+new Date(row.created_at).toLocaleString()+'</span><span class="meta">Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</span></div>'+
   '<label>Recipient name<input data-field="recipient_name" maxlength="120" value="'+esc(row.recipient_name)+'"></label>'+
   '<label>Letter title<input data-field="subject" maxlength="120" value="'+esc(row.subject)+'"></label>'+
   '<label>Message<textarea data-field="message" maxlength="3000">'+esc(row.message)+'</textarea></label>'+
   '<div class="muted">Sender identity is private. Public visitors see only “Secret Santa” unless the sender opted to reveal their name after opening.</div>'+
   '<div class="actions"><button class="neutral" data-action="save">Save edits</button><button class="approve" data-action="approve">✓ Approve & publish</button><button class="reject" data-action="reject">✕ Reject</button></div>'+
-  (row.moderated_at?'<div class="muted" style="margin-top:9px">Last reviewed: '+esc(new Date(row.moderated_at).toLocaleString())+' by '+esc(row.moderated_by||'Admin')+'</div>':'')+
+  (row.moderated_at?'<div class="muted" style="margin-top:9px">Last reviewed: '+esc(new Date(row.moderated_at).toLocaleString())+' by '+esc(row.moderated_by||'Admin')+'</div>':'')+'</div>'+
   '</article>';
  }).join('');
  status('dashStatus',rows.length+' letters loaded. Pending letters are not visible to the public.');
@@ -158,12 +158,26 @@ async function updateLetter(card,nextStatus){
  await loadLetters();
 }
 $('queue').addEventListener('click',event=>{
+ const toggle=event.target.closest('.letter-toggle');
+ if(toggle){
+  const card=toggle.closest('[data-id]'),details=card.querySelector('.letter-details');
+  const opening=details.classList.contains('hidden');
+  details.classList.toggle('hidden',!opening);
+  toggle.setAttribute('aria-expanded',String(opening));
+  toggle.querySelector('.toggle-label').textContent=opening?'－ Hide letter':'＋ View full letter';
+  return;
+ }
  const button=event.target.closest('button[data-action]');
  if(!button)return;
  const card=button.closest('[data-id]');
  if(button.dataset.action==='save')updateLetter(card,null);
  if(button.dataset.action==='approve')updateLetter(card,'approved');
  if(button.dataset.action==='reject')updateLetter(card,'rejected');
+});
+$('queue').addEventListener('keydown',event=>{
+ if((event.key==='Enter'||event.key===' ')&&event.target.matches('.letter-toggle')){
+  event.preventDefault();event.target.click();
+ }
 });
 $('refresh').addEventListener('click',loadLetters);
 $('signOut').addEventListener('click',async()=>{await db.auth.signOut();showSession(null);status('loginStatus','You have signed out.');});
