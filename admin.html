@@ -150,7 +150,7 @@ db.auth.onAuthStateChange((event,session)=>{
 async function loadLetters(){
  if(!currentUser||!isAdminEmail(currentUser.email))return;
  status('dashStatus','Loading letters…');
- const {data,error}=await db.from('santa_guest_letters').select('id,sender_name,recipient_name,subject,message,reveal_sender,created_at,moderation_status,moderated_at,moderated_by').order('created_at',{ascending:false});
+ const {data,error}=await db.from('santa_guest_letters').select('id,sender_name,recipient_name,recipient_email,delivery_mode,subject,message,reveal_sender,created_at,moderation_status,moderated_at,moderated_by').order('created_at',{ascending:false});
  if(error){status('dashStatus','Unable to load letters: '+error.message,'error');return;}
  const rows=data||[];
  $('pendingCount').textContent=rows.filter(x=>x.moderation_status==='pending').length+' pending';
@@ -163,6 +163,7 @@ async function loadLetters(){
   const state=row.moderation_status||'pending';
   return '<article class="letter" data-id="'+esc(row.id)+'"><div class="letter-toggle" role="button" tabindex="0" aria-expanded="false"><div class="letter-summary"><span class="badge '+state+'">'+state.toUpperCase()+'</span><strong>'+esc(row.subject||'Untitled letter')+'</strong><span>To: '+esc(row.recipient_name)+' · From: '+esc(row.sender_name)+' (private)</span></div><span class="muted toggle-label">＋ View full letter</span></div>'+
   '<div class="letter-details hidden"><div class="topline"><span class="muted">Submitted '+new Date(row.created_at).toLocaleString()+'</span><span class="meta">Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</span></div>'+
+  '<div class="letterbody" style="margin:10px 0"><b>Delivery:</b> '+esc((row.delivery_mode||'public').toUpperCase())+(row.recipient_email?'<br><b>Private recipient email:</b> '+esc(row.recipient_email):'')+'<br><span class="muted">This email address is private and is not shown on the public wall.</span></div>'+
   '<label>Recipient name<input data-field="recipient_name" maxlength="120" value="'+esc(row.recipient_name)+'"></label>'+
   '<label>Letter title<input data-field="subject" maxlength="120" value="'+esc(row.subject)+'"></label>'+
   '<label>Message<textarea data-field="message" maxlength="3000">'+esc(row.message)+'</textarea></label>'+
