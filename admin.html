@@ -157,8 +157,9 @@ async function loadLetters(){
  $('approvedCount').textContent=rows.filter(x=>x.moderation_status==='approved').length+' approved';
  $('rejectedCount').textContent=rows.filter(x=>x.moderation_status==='rejected').length+' rejected';
  const host=$('queue');
- if(!rows.length){host.innerHTML='<div class="muted" style="padding:22px;text-align:center">No letters have been submitted yet.</div>';status('dashStatus','You are all caught up.');return;}
- host.innerHTML=rows.map(row=>{
+ const pendingRows=rows.filter(row=>(row.moderation_status||'pending')==='pending');
+ if(!pendingRows.length){host.innerHTML='<div class="muted" style="padding:22px;text-align:center">🎄 No letters waiting for review. Approved and rejected letters are counted above and are hidden from this active queue.</div>';status('dashStatus','You are all caught up.');return;}
+ host.innerHTML=pendingRows.map(row=>{
   const state=row.moderation_status||'pending';
   return '<article class="letter" data-id="'+esc(row.id)+'"><div class="letter-toggle" role="button" tabindex="0" aria-expanded="false"><div class="letter-summary"><span class="badge '+state+'">'+state.toUpperCase()+'</span><strong>'+esc(row.subject||'Untitled letter')+'</strong><span>To: '+esc(row.recipient_name)+' · From: '+esc(row.sender_name)+' (private)</span></div><span class="muted toggle-label">＋ View full letter</span></div>'+
   '<div class="letter-details hidden"><div class="topline"><span class="muted">Submitted '+new Date(row.created_at).toLocaleString()+'</span><span class="meta">Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</span></div>'+
@@ -170,7 +171,7 @@ async function loadLetters(){
   (row.moderated_at?'<div class="muted" style="margin-top:9px">Last reviewed: '+esc(new Date(row.moderated_at).toLocaleString())+' by '+esc(row.moderated_by||'Admin')+'</div>':'')+'</div>'+
   '</article>';
  }).join('');
- status('dashStatus',rows.length+' letters loaded. Pending letters are not visible to the public.');
+ status('dashStatus',pendingRows.length+' letters waiting for review. Completed letters are hidden from this queue.');
 }
 async function updateLetter(card,nextStatus){
  const id=card.dataset.id;
