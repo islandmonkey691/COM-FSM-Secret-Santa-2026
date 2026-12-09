@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123c2d"><title>Secret Santa Admin · COM-FSM</title>
+<meta name="theme-color" content="#123c2d"><title>Island Christmas Secret Santa · Admin</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--green:#123c2d;--green2:#205d45;--red:#a52f39;--cream:#fff9ee;--gold:#d6ad5c;--ink:#26372e;--muted:#78847c;--line:#eadfce}
@@ -76,7 +76,7 @@ a{color:#e8d39e}.hidden{display:none!important}
 </section>
 <section class="panel hidden" id="dashboard">
 <div class="topline"><div><h2>💌 Letter review queue</h2><div class="muted" id="signedInAs"></div></div><button class="neutral" id="signOut">Sign out</button></div>
-<p class="muted">New submissions stay private until approved. Review the recipient, title and message. Save edits before approving or rejecting. Sender names remain hidden from the public wall.</p>
+ <p class="muted">New submissions stay private until approved. Review only the letter title and message. Personal names and recipient email addresses are stored separately and are not available in this dashboard.</p>
 <div class="topline" style="margin-top:16px"><div><span class="badge" id="pendingCount">0 pending</span> <span class="badge approved" id="approvedCount">0 approved</span> <span class="badge rejected" id="rejectedCount">0 rejected</span></div><button class="neutral" id="refresh">↻ Refresh</button></div>
 <div id="queue" style="margin-top:12px"></div><div id="dashStatus" class="status" role="status"></div>
 </section>
@@ -150,7 +150,7 @@ db.auth.onAuthStateChange((event,session)=>{
 async function loadLetters(){
  if(!currentUser||!isAdminEmail(currentUser.email))return;
  status('dashStatus','Loading letters…');
- const {data,error}=await db.from('santa_guest_letters').select('id,sender_name,recipient_name,recipient_email,delivery_mode,subject,message,reveal_sender,created_at,moderation_status,moderated_at,moderated_by').order('created_at',{ascending:false});
+ const {data,error}=await db.from('santa_guest_letters').select('id,delivery_mode,subject,message,created_at,moderation_status,moderated_at,moderated_by').order('created_at',{ascending:false});
  if(error){status('dashStatus','Unable to load letters: '+error.message,'error');return;}
  const rows=data||[];
  $('pendingCount').textContent=rows.filter(x=>x.moderation_status==='pending').length+' pending';
@@ -161,13 +161,13 @@ async function loadLetters(){
  if(!pendingRows.length){host.innerHTML='<div class="muted" style="padding:22px;text-align:center">🎄 No letters waiting for review. Approved and rejected letters are counted above and are hidden from this active queue.</div>';status('dashStatus','You are all caught up.');return;}
  host.innerHTML=pendingRows.map(row=>{
   const state=row.moderation_status||'pending';
-  return '<article class="letter" data-id="'+esc(row.id)+'"><div class="letter-toggle" role="button" tabindex="0" aria-expanded="false"><div class="letter-summary"><span class="badge '+state+'">'+state.toUpperCase()+'</span><strong>'+esc(row.subject||'Untitled letter')+'</strong><span>To: '+esc(row.recipient_name)+' · From: '+esc(row.sender_name)+' (private)</span></div><span class="muted toggle-label">＋ View full letter</span></div>'+
-  '<div class="letter-details hidden"><div class="topline"><span class="muted">Submitted '+new Date(row.created_at).toLocaleString()+'</span><span class="meta">Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</span></div>'+
-  '<div class="letterbody" style="margin:10px 0"><b>Delivery:</b> '+esc((row.delivery_mode||'public').toUpperCase())+(row.recipient_email?'<br><b>Private recipient email:</b> '+esc(row.recipient_email):'')+'<br><span class="muted">This email address is private and is not shown on the public wall.</span></div>'+
-  '<label>Recipient name<input data-field="recipient_name" maxlength="120" value="'+esc(row.recipient_name)+'"></label>'+
+  return '<article class="letter" data-id="'+esc(row.id)+'"><div class="letter-toggle" role="button" tabindex="0" aria-expanded="false"><div class="letter-summary"><span class="badge '+state+'">'+state.toUpperCase()+'</span><strong>'+esc(row.subject||'Untitled letter')+'</strong><span>Anonymous submission · Personal details hidden</span></div><span class="muted toggle-label">＋ View full letter</span></div>'+
+  '<div class="letter-details hidden"><div class="topline"><span class="muted">Submitted '+new Date(row.created_at).toLocaleString()+'</span></div>'+
+  '<div class="letterbody" style="margin:10px 0"><b>Delivery:</b> '+esc((row.delivery_mode||'public').toUpperCase())+'<br><span class="muted">Names and email addresses are hidden from administrators and the public.</span></div>'+
+  ''+
   '<label>Letter title<input data-field="subject" maxlength="120" value="'+esc(row.subject)+'"></label>'+
   '<label>Message<textarea data-field="message" maxlength="3000">'+esc(row.message)+'</textarea></label>'+
-  '<div class="muted">Sender identity is private. Public visitors see only “Secret Santa” unless the sender opted to reveal their name after opening.</div>'+
+  '<div class="muted">The sender’s name can only be displayed publicly if the sender explicitly opted in. Recipient names are never displayed.</div>'+
   '<div class="actions"><button class="neutral" data-action="save">Save edits</button><button class="approve" data-action="approve">✓ Approve & publish</button><button class="reject" data-action="reject">✕ Reject</button></div>'+
   (row.moderated_at?'<div class="muted" style="margin-top:9px">Last reviewed: '+esc(new Date(row.moderated_at).toLocaleString())+' by '+esc(row.moderated_by||'Admin')+'</div>':'')+'</div>'+
   '</article>';
@@ -176,8 +176,8 @@ async function loadLetters(){
 }
 async function updateLetter(card,nextStatus){
  const id=card.dataset.id;
- const values={recipient_name:card.querySelector('[data-field="recipient_name"]').value.trim(),subject:card.querySelector('[data-field="subject"]').value.trim(),message:card.querySelector('[data-field="message"]').value.trim()};
- if(!values.recipient_name||!values.subject||!values.message){status('dashStatus','Recipient, title and message must not be empty.','error');return;}
+  ''+
+ if(!values.subject||!values.message){status('dashStatus','Recipient, title and message must not be empty.','error');return;}
  const patch={...values,moderated_at:new Date().toISOString(),moderated_by:currentUser.email};
  if(nextStatus)patch.moderation_status=nextStatus;
  const buttons=card.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
