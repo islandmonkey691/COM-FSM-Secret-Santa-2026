@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c2d"><title>Secret Santa Admin · COM-FSM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#123c2d;--green2:#205d45;--red:#a52f39;--cream:#fff9ee;--gold:#d6ad5c;--ink:#26372e;--muted:#78847c;--line:#eadfce}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Arial,sans-serif;background:linear-gradient(135deg,#fff9ee,#e7f0e6)}
+header{padding:28px 16px;text-align:center;background:linear-gradient(135deg,#103728,#205d45);color:#fff8e9}h1{font: bold clamp(25px,5vw,36px) Georgia,serif;margin:8px 0}header p{margin:0;color:#e8ddc8;font-size:13px}
+main{width:min(980px,94%);margin:25px auto 55px}.panel,.letter{background:#fffdf9;border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px;box-shadow:0 10px 28px #47321a0c}
+h2{font: bold 22px Georgia,serif;color:var(--green);margin:0 0 9px}.muted{font-size:13px;color:var(--muted);line-height:1.55}
+input,textarea{width:100%;padding:11px;border:1px solid #dcd2c3;border-radius:9px;font:14px Arial;margin-top:6px;color:var(--ink)}textarea{min-height:115px;resize:vertical}
+label{display:block;font-size:12px;font-weight:bold;color:#45564b;margin-top:12px}
+button,.btn{border:0;border-radius:999px;padding:11px 16px;font-weight:bold;cursor:pointer;font-size:13px}.primary{background:var(--green);color:white}.approve{background:#e1f1e5;color:#17603a}.reject{background:#f8e5e4;color:#9d3035}.neutral{background:#f0e7d8;color:var(--green)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.status{font-size:13px;line-height:1.5;margin-top:12px;color:#58695e}.error{color:#a12b32}.ok{color:#1b6947}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.badge{display:inline-block;border-radius:999px;padding:5px 9px;font-size:11px;font-weight:bold;background:#f2eadb;color:#80632e}.badge.approved{background:#e1f1e5;color:#17603a}.badge.rejected{background:#f8e5e4;color:#9d3035}
+.letter{margin-top:13px}.letter h3{font: bold 18px Georgia,serif;color:var(--green);margin:12px 0}.meta{font-size:12px;color:#8c3036;line-height:1.7;font-weight:bold}.letterbody{font:14px/1.7 Arial;white-space:pre-wrap;overflow-wrap:anywhere;background:#fffaf0;border-radius:10px;padding:13px;margin-top:10px}
+a{color:#e8d39e}.hidden{display:none!important}
+@media(max-width:520px){.panel,.letter{padding:15px}.actions button{flex:1}}
+</style></head>
+<body>
+<header><div style="font-size:25px">🎄 🔐 🎁</div><h1>Secret Santa Admin</h1><p>COM-FSM Student Life · Letter safety and moderation</p></header>
+<main>
+<section class="panel" id="loginPanel">
+<h2>🔐 Administrator sign-in</h2>
+<p class="muted">A secure sign-in link will be sent to the authorized Student Life administrator email. Only the approved administrator account can review or change letters.</p>
+<label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" value="stepmara@comfsm.edu.fm" readonly>
+<div class="actions"><button class="primary" id="sendLink">Send secure sign-in link</button><a class="btn neutral" href="./">← Public website</a></div>
+<div id="loginStatus" class="status" role="status"></div>
+</section>
+<section class="panel hidden" id="dashboard">
+<div class="topline"><div><h2>💌 Letter review queue</h2><div class="muted" id="signedInAs"></div></div><button class="neutral" id="signOut">Sign out</button></div>
+<p class="muted">New submissions stay private until approved. Review the recipient, title and message. Save edits before approving or rejecting. Sender names remain hidden from the public wall.</p>
+<div class="topline" style="margin-top:16px"><div><span class="badge" id="pendingCount">0 pending</span> <span class="badge approved" id="approvedCount">0 approved</span> <span class="badge rejected" id="rejectedCount">0 rejected</span></div><button class="neutral" id="refresh">↻ Refresh</button></div>
+<div id="queue" style="margin-top:12px"></div><div id="dashStatus" class="status" role="status"></div>
+</section>
+</main>
+<script>
+const SUPABASE_URL='https://jtqxhyesqzjexdvbqian.supabase.co';
+const SUPABASE_KEY='sb_publishable_32ZeMKYcnbt36wTz-onhNA_uaugkQmE';
+const ADMIN_EMAIL='stepmara@comfsm.edu.fm';
+const REDIRECT_URL=location.origin+location.pathname;
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let currentUser=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function status(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='status '+kind;}
+function showSession(user){
+ currentUser=user;
+ const authorized=user&&String(user.email||'').toLowerCase()===ADMIN_EMAIL;
+ $('loginPanel').classList.toggle('hidden',!!authorized);
+ $('dashboard').classList.toggle('hidden',!authorized);
+ if(user&&!authorized)status('loginStatus','This account is not authorized to access the Secret Santa moderation dashboard.','error');
+ if(authorized){$('signedInAs').textContent='Signed in as '+user.email;loadLetters();}
+}
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+ if(error){status('loginStatus',error.message,'error');return;}
+ showSession(data.session?.user||null);
+}
+$('sendLink').addEventListener('click',async()=>{
+ $('sendLink').disabled=true;status('loginStatus','Sending your secure sign-in link…');
+ const {error}=await db.auth.signInWithOtp({email:ADMIN_EMAIL,options:{emailRedirectTo:REDIRECT_URL,shouldCreateUser:true}});
+ $('sendLink').disabled=false;
+ if(error){status('loginStatus','Could not send the sign-in link: '+error.message,'error');return;}
+ status('loginStatus','Sign-in link sent to '+ADMIN_EMAIL+'. Open the email on this device to access the dashboard. Check junk mail if it does not arrive.','ok');
+});
+db.auth.onAuthStateChange((_event,session)=>{showSession(session?.user||null);});
+async function loadLetters(){
+ if(!currentUser||String(currentUser.email||'').toLowerCase()!==ADMIN_EMAIL)return;
+ status('dashStatus','Loading letters…');
+ const {data,error}=await db.from('santa_guest_letters').select('id,sender_name,recipient_name,subject,message,reveal_sender,created_at,moderation_status,moderated_at,moderated_by').order('created_at',{ascending:false});
+ if(error){status('dashStatus','Unable to load letters: '+error.message,'error');return;}
+ const rows=data||[];
+ $('pendingCount').textContent=rows.filter(x=>x.moderation_status==='pending').length+' pending';
+ $('approvedCount').textContent=rows.filter(x=>x.moderation_status==='approved').length+' approved';
+ $('rejectedCount').textContent=rows.filter(x=>x.moderation_status==='rejected').length+' rejected';
+ const host=$('queue');
+ if(!rows.length){host.innerHTML='<div class="muted" style="padding:22px;text-align:center">No letters have been submitted yet.</div>';status('dashStatus','You are all caught up.');return;}
+ host.innerHTML=rows.map(row=>{
+  const state=row.moderation_status||'pending';
+  return '<article class="letter" data-id="'+esc(row.id)+'"><div class="topline"><span class="badge '+state+'">'+state.toUpperCase()+'</span><span class="muted">'+new Date(row.created_at).toLocaleString()+'</span></div>'+
+  '<div class="meta">FROM (PRIVATE): '+esc(row.sender_name)+' · Reveal sender on Christmas Eve: '+(row.reveal_sender?'Yes':'No')+'</div>'+
+  '<label>Recipient name<input data-field="recipient_name" maxlength="120" value="'+esc(row.recipient_name)+'"></label>'+
+  '<label>Letter title<input data-field="subject" maxlength="120" value="'+esc(row.subject)+'"></label>'+
+  '<label>Message<textarea data-field="message" maxlength="3000">'+esc(row.message)+'</textarea></label>'+
+  '<div class="muted">Sender identity is private. Public visitors see only “Secret Santa” unless the sender opted to reveal their name after opening.</div>'+
+  '<div class="actions"><button class="neutral" data-action="save">Save edits</button><button class="approve" data-action="approve">✓ Approve & publish</button><button class="reject" data-action="reject">✕ Reject</button></div>'+
+  (row.moderated_at?'<div class="muted" style="margin-top:9px">Last reviewed: '+esc(new Date(row.moderated_at).toLocaleString())+' by '+esc(row.moderated_by||'Admin')+'</div>':'')+
+  '</article>';
+ }).join('');
+ status('dashStatus',rows.length+' letters loaded. Pending letters are not visible to the public.');
+}
+async function updateLetter(card,nextStatus){
+ const id=card.dataset.id;
+ const values={recipient_name:card.querySelector('[data-field="recipient_name"]').value.trim(),subject:card.querySelector('[data-field="subject"]').value.trim(),message:card.querySelector('[data-field="message"]').value.trim()};
+ if(!values.recipient_name||!values.subject||!values.message){status('dashStatus','Recipient, title and message must not be empty.','error');return;}
+ const patch={...values,moderated_at:new Date().toISOString(),moderated_by:currentUser.email};
+ if(nextStatus)patch.moderation_status=nextStatus;
+ const buttons=card.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ const {error}=await db.from('santa_guest_letters').update(patch).eq('id',id);
+ buttons.forEach(b=>b.disabled=false);
+ if(error){status('dashStatus','Could not save this letter: '+error.message,'error');return;}
+ status('dashStatus',nextStatus==='approved'?'Letter approved and now visible as a sealed public envelope.':nextStatus==='rejected'?'Letter rejected and kept off the public wall.':'Edits saved.','ok');
+ await loadLetters();
+}
+$('queue').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-action]');
+ if(!button)return;
+ const card=button.closest('[data-id]');
+ if(button.dataset.action==='save')updateLetter(card,null);
+ if(button.dataset.action==='approve')updateLetter(card,'approved');
+ if(button.dataset.action==='reject')updateLetter(card,'rejected');
+});
+$('refresh').addEventListener('click',loadLetters);
+$('signOut').addEventListener('click',async()=>{await db.auth.signOut();showSession(null);status('loginStatus','You have signed out.');});
+checkSession();
+</script></body></html>
