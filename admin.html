@@ -60,7 +60,7 @@ a{color:#e8d39e}.hidden{display:none!important}
 <main>
 <section class="panel" id="loginPanel">
 <h2>🔐 Administrator sign-in</h2>
-<p class="muted">Sign in with the authorized Student Life administrator email and password.</p>
+<p class="muted">Sign in with the authorized Secret Santa administrator email and password.</p>
 <label for="adminEmail">Administrator email</label><input id="adminEmail" type="email" value="stepmara@comfsm.edu.fm" autocomplete="username" required>
 <label for="adminPassword">Password</label><input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
 <div class="actions"><button class="primary" id="passwordLogin">Sign in</button><button class="neutral" id="forgotPassword" type="button">Forgot password?</button><a class="btn neutral" href="./">← Public website</a></div>
@@ -108,7 +108,7 @@ async function checkSession(){
 $('passwordLogin').addEventListener('click',async()=>{
  const email=$('adminEmail').value.trim().toLowerCase();
  const password=$('adminPassword').value;
- if(!isAdminEmail(email)){status('loginStatus','This email is not on the authorized Student Life administrator list.','error');return;}
+ if(!isAdminEmail(email)){status('loginStatus','This email is not on the authorized Secret Santa administrator list.','error');return;}
  if(!password){status('loginStatus','Enter your password to continue.','error');return;}
  $('passwordLogin').disabled=true;status('loginStatus','Signing in…');
  const {data,error}=await db.auth.signInWithPassword({email,password});
