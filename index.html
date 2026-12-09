@@ -1,65 +1,111 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COM-FSM Secret Santa 2026 🎄</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123c2d">
-<style>
-:root{--green:#123c2d;--green2:#1d5b43;--red:#a92e35;--cream:#fff9ee;--gold:#d6ad5c;--ink:#27352d;--muted:#738078;--line:#eadfce}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f8efe0,#fffaf3 55%,#edf4ec);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
-header{background:var(--green);color:#fff8e9;padding:26px 18px 30px;text-align:center;position:relative;overflow:hidden}header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:42px;opacity:.5}header:before{left:9%;top:14px}header:after{right:10%;bottom:12px}
-h1{font-size:clamp(28px,5vw,44px);margin:5px 0 8px;letter-spacing:.4px}.sub{font-family:Arial,sans-serif;color:#e8ddc8;font-size:14px}
-.wrap{width:min(1040px,92%);margin:26px auto 60px}.notice{background:#fffdf8;border:1px solid var(--line);border-radius:16px;padding:14px 17px;margin-bottom:18px;font-family:Arial,sans-serif;font-size:14px;line-height:1.55}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab,button{border:0;border-radius:999px;padding:11px 17px;cursor:pointer;font-family:Arial,sans-serif;font-weight:700}.tab{background:#eee6d9;color:var(--green)}.tab.active,button.primary{background:var(--green);color:white}.tab:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #d6ad5c66;outline-offset:2px}
-.panel{background:#fffdf9;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 35px #47321a0c;margin:14px 0}.hidden{display:none!important}
-h2{color:var(--green);margin:0 0 14px;font-size:25px}h3{margin:0 0 9px;color:var(--green)}
-label{display:block;font:700 13px Arial,sans-serif;margin:13px 0 6px;color:#45564b}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dcd2c3;border-radius:10px;background:white;color:var(--ink);font:15px Arial,sans-serif}textarea{min-height:130px;resize:vertical}
-button.secondary{background:#f0e7d8;color:var(--green)}button.danger{background:#f8e5e3;color:#8c242a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:var(--muted);font:13px Arial,sans-serif;line-height:1.5}.status{margin-top:12px;font:14px Arial,sans-serif;line-height:1.5}.status.error{color:#a12b32}.status.ok{color:#1b6947}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:15px;margin-top:16px}
-.envelope{border:1px solid #e6cfa4;border-radius:15px;background:linear-gradient(160deg,#fffdf7,#f5e8d3);padding:18px 14px;text-align:center;cursor:pointer;min-height:165px;box-shadow:0 7px 18px #42290e10;transition:transform .18s}.envelope:hover{transform:translateY(-3px)}.env-icon{font-size:48px;display:block;margin:4px 0 10px}.env-title{font-weight:bold;color:#7d292f}.env-small{font:12px Arial,sans-serif;color:#817465;margin-top:7px}
-.letter{background:#fffaf0;border:1px solid #e5d2aa;border-radius:14px;padding:26px;max-width:650px;margin:20px auto;box-shadow:0 10px 30px #30201012;position:relative}.letter:before{content:"❄  ✦  ❄";display:block;text-align:center;color:#b58a42;letter-spacing:8px;margin-bottom:18px}.letter p{white-space:pre-wrap;line-height:1.75;font-size:17px}.letter .from{font:13px Arial,sans-serif;color:#8c3036;font-weight:bold}.foot{text-align:center;color:#7c887f;font:12px Arial,sans-serif;margin:25px 0}
-.account{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:13px Arial,sans-serif;color:#e8ddc8;margin-top:14px}
-@media(max-width:650px){.row{grid-template-columns:1fr}.panel{padding:17px}.wrap{width:94%}}
-</style>
+<title>COM-FSM Secret Santa 2026 🎄</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--green:#123c2d;--green2:#205d45;--red:#a52f39;--cream:#fff9ee;--gold:#d6ad5c;--ink:#26372e;--muted:#78847c;--line:#eadfce}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 10% 10%,#fff 0,#fff8eb 42%,#eaf1e8 100%)}
+header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:linear-gradient(135deg,#103728,#1d5b43);position:relative;overflow:hidden}
+header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55}header:before{left:8%;top:16px}header:after{right:9%;bottom:12px}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}
+.wrap{width:min(1050px,93%);margin:26px auto 55px}.intro{padding:16px 19px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;font:14px/1.6 Arial,sans-serif}
+.columns{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.5fr);gap:18px;align-items:start;margin-top:18px}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 12px 32px #47321a0c}
+h2{font-size:25px;color:var(--green);margin:0 0 9px}h3{color:var(--green);margin:0 0 10px}.muted{font:13px/1.55 Arial,sans-serif;color:var(--muted)}
+label{display:block;margin:13px 0 6px;font:700 13px Arial,sans-serif;color:#45564b}input,textarea{width:100%;padding:12px 13px;border:1px solid #dcd2c3;border-radius:10px;background:white;color:var(--ink);font:15px Arial,sans-serif}textarea{min-height:145px;resize:vertical}
+input:focus,textarea:focus,button:focus{outline:3px solid #d6ad5c80;outline-offset:2px}
+.check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font:13px/1.5 Arial,sans-serif;color:#45564b}.check input{width:auto;margin:2px 0 0;flex:none}
+button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-serif;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#f0e7d8;color:var(--green)}button:disabled{opacity:.58;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{font:13px/1.5 Arial,sans-serif;margin-top:12px;color:#65746a}.status.error{color:#a12b32}.status.ok{color:#1b6947}
+.wallhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:18px}
+.envelope{width:100%;min-height:184px;border:1px solid #e4cfa8;border-radius:15px;background:linear-gradient(155deg,#fffdf8,#f3e5cf);padding:16px 12px;text-align:center;box-shadow:0 7px 18px #42290e10;transition:transform .18s}.envelope:not(:disabled):hover{transform:translateY(-3px)}
+.envicon{display:block;font-size:48px;margin:2px 0 8px}.to{font:700 14px Arial,sans-serif;color:#7d292f;overflow-wrap:anywhere}.from{font:12px Arial,sans-serif;color:#756e61;margin-top:7px}.lock{font:12px Arial,sans-serif;color:#96743a;margin-top:10px}
+.empty{padding:25px 10px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}.letter{max-width:650px;margin:20px auto 0;padding:26px;background:#fffaf0;border:1px solid #e5d2aa;border-radius:15px;box-shadow:0 10px 30px #30201012}.lettertop{text-align:center;color:#b58a42;letter-spacing:7px;margin-bottom:18px}.lettermeta{font:13px/1.7 Arial,sans-serif;color:#8c3036;font-weight:bold}.letter h3{text-align:center;margin:22px 0}.letterbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75}.foot{text-align:center;color:#7c887f;font:12px Arial,sans-serif;margin:28px 0}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:18px}.wrap{width:94%}}
+</style>
 </head>
 <body>
-<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><div id="account" class="account hidden"><span id="who"></span><button class="secondary" id="logoutBtn">Log out</button></div></header>
+<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div></header>
 <main class="wrap">
-<div class="notice">💌 Send a Christmas letter or wish to a friend. Your recipient will see who sent it. If you choose to share it publicly, <b>both names will stay anonymous</b> on the Christmas Wishes Wall.</div>
-<nav class="tabs">
-<button class="tab active" data-tab="public">🎄 Wishes Wall</button>
-<button class="tab" data-tab="auth">🔐 Log in / Join</button>
-<button class="tab" data-tab="compose">✉️ Write a Letter</button>
-<button class="tab" data-tab="mailbox">📬 My Mailbox</button>
-</nav>
-<section id="public" class="panel"><h2>🎄 Public Christmas Wishes</h2><p class="muted">Open an envelope to discover a Christmas wish. Both names stay anonymous.</p><div id="publicStatus" class="status">Loading public wishes…</div><div id="publicEnvelopes" class="grid"></div><div id="openedWish" class="hidden"></div></section>
-<section id="auth" class="panel hidden"><h2>Welcome, Secret Santa!</h2><div class="row"><div><h3>Log in</h3><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password"><div class="actions"><button class="primary" id="loginBtn">Log in</button></div></div><div><h3>Create your student account</h3><label>Your display name</label><input id="joinName" placeholder="Name shown to your recipient"><label>Campus</label><select id="joinCampus"><option>National</option><option>Pohnpei (CTEC)</option><option>Chuuk</option><option>Yap</option><option>Kosrae</option><option>FMI</option></select><label>Email address</label><input id="joinEmail" type="email" autocomplete="email" placeholder="you@example.com"><label>Create password</label><input id="joinPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters"><div class="actions"><button class="primary" id="joinBtn">Create account</button></div></div></div><div id="authStatus" class="status"></div><p class="muted">Use your own email address. Depending on account settings, you may need to confirm your email before logging in.</p></section>
-<section id="compose" class="panel hidden"><h2>✉️ Write a Christmas Letter</h2><p class="muted">Choose a friend from the student list, then write a short message filled with Christmas cheer.</p><label>Send to</label><select id="recipient"><option value="">Log in to load students…</option></select><label>Subject</label><input id="subject" maxlength="120" value="A Christmas Wish"><label>Your letter</label><textarea id="message" maxlength="3000" placeholder="Dear friend, wishing you a joyful Christmas…"></textarea><label style="display:flex;gap:9px;align-items:center;font-weight:400"><input id="sharePublic" type="checkbox" style="width:auto"> Share this wish publicly on the Christmas Wishes Wall (my name and my friend's name will NOT be shown)</label><div class="actions"><button class="primary" id="sendBtn">Send Christmas Letter 🎁</button></div><div id="composeStatus" class="status"></div></section>
-<section id="mailbox" class="panel hidden"><h2>📬 My Mailbox</h2><p class="muted">Letters sent to you appear here. Your recipient view shows the sender's display name.</p><div id="mailboxStatus" class="status">Log in to open your mailbox.</div><div id="mailList"></div></section>
+<div class="intro">💌 <b>Share a Christmas letter with someone special.</b> Students and staff can post without logging in or creating an account. Envelopes are visible on the public wall, but every letter stays sealed until Christmas Eve. The recipient's name appears on the envelope; the sender remains “Secret Santa” unless they choose to reveal their name.</div>
+<div class="columns">
+<section class="panel">
+<h2>✉️ Send a Letter</h2>
+<p class="muted">Fill in the names and your Christmas message. Please make sure the recipient's name is spelled correctly.</p>
+<form id="letterForm">
+<label for="senderName">Your name (sender)</label>
+<input id="senderName" maxlength="120" autocomplete="name" required placeholder="Your first and last name">
+<label for="recipientName">To — recipient's name</label>
+<input id="recipientName" maxlength="120" required placeholder="Who is this letter for?">
+<label for="subject">Letter title</label>
+<input id="subject" maxlength="120" value="A Christmas Wish" required>
+<label for="message">Your Christmas letter</label>
+<textarea id="message" maxlength="3000" required placeholder="Write a kind note, a Christmas wish, or a few words to brighten someone's day…"></textarea>
+<label class="check"><input id="revealSender" type="checkbox"><span><b>Reveal my name on Christmas Eve.</b><br>If checked, your name will appear as the sender when this public Christmas card opens. If unchecked, you will remain “Secret Santa.”</span></label>
+<div class="actions"><button class="primary" id="sendButton" type="submit">Seal & Send 🎁</button></div>
+<div id="formStatus" class="status" role="status" aria-live="polite"></div>
+</form>
+</section>
+<section class="panel">
+<div class="wallhead"><div><h2>🎄 Christmas Envelope Wall</h2><div class="muted">Every envelope is sealed until December 24, 2026.</div></div><button class="secondary" id="refreshButton" type="button">↻ Refresh</button></div>
+<div id="wallStatus" class="status" role="status" aria-live="polite">Loading envelopes…</div>
+<div id="envelopes" class="grid"></div>
+<div id="openedLetter"></div>
+</section>
+</div>
 <div class="foot">COM-FSM · Student Life · Secret Santa 2026<br>Share kindness. Keep the Christmas spirit alive. ❤️</div>
 </main>
 <script>
 const SUPABASE_URL='https://jtqxhyesqzjexdvbqian.supabase.co';
 const SUPABASE_KEY='sb_publishable_32ZeMKYcnbt36wTz-onhNA_uaugkQmE';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null, profile=null, directory=[];
+const UNLOCK_AT=Date.parse('2026-12-23T13:00:00Z'); // Dec 24, 2026 at 12:00 AM in Pohnpei (UTC+11)
 const $=id=>document.getElementById(id);
-function status(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='status '+type;}
-function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showTab(name){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));['public','auth','compose','mailbox'].forEach(id=>$(id).classList.toggle('hidden',id!==name));if(name==='mailbox')loadMailbox();if(name==='compose')loadDirectory();}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-$('loginBtn').onclick=async()=>{status('authStatus','Signing in…');const {error}=await db.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});if(error){status('authStatus',error.message,'error');return;}await refreshSession();status('authStatus','Welcome back!','ok');};
-$('joinBtn').onclick=async()=>{const name=$('joinName').value.trim(),email=$('joinEmail').value.trim(),password=$('joinPassword').value,campus=$('joinCampus').value;if(!name||!email||password.length<6){status('authStatus','Enter your display name, a valid email, and a password of at least 6 characters.','error');return;}status('authStatus','Creating your account…');const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,campus}}});if(error){status('authStatus',error.message,'error');return;}if(data.user&&data.session){const {error:pe}=await db.from('santa_profiles').upsert({user_id:data.user.id,display_name:name,campus});if(pe){status('authStatus','Account created, but profile setup needs attention: '+pe.message,'error');return;}}if(data.session){await refreshSession();status('authStatus','Account created. You are signed in!','ok');}else status('authStatus','Account created. Check your email to confirm, then log in.','ok');};
-$('logoutBtn').onclick=async()=>{await db.auth.signOut();currentUser=null;profile=null;updateAccount();showTab('public');};
-function updateAccount(){ $('account').classList.toggle('hidden',!currentUser);$('who').textContent=currentUser?(profile?.display_name||currentUser.email):'';}
-async function refreshSession(){const {data}=await db.auth.getSession();currentUser=data.session?.user||null;profile=null;if(currentUser){const {data:p}=await db.from('santa_profiles').select('user_id,display_name,campus').eq('user_id',currentUser.id).maybeSingle();profile=p;if(!profile){const name=currentUser.user_metadata?.display_name||currentUser.email.split('@')[0];const campus=currentUser.user_metadata?.campus||'National';const {data:np}=await db.from('santa_profiles').upsert({user_id:currentUser.id,display_name:name,campus}).select().single();profile=np||{display_name:name,campus};}}updateAccount();if(currentUser)loadDirectory();}
-async function loadDirectory(){if(!currentUser){$('recipient').innerHTML='<option value="">Please log in first</option>';return;}const {data,error}=await db.from('santa_profiles').select('user_id,display_name,campus').order('display_name');if(error){status('composeStatus','Could not load student list: '+error.message,'error');return;}directory=data||[];$('recipient').innerHTML='<option value="">Choose a friend…</option>'+directory.filter(p=>p.user_id!==currentUser.id).map(p=>'<option value="'+p.user_id+'">'+escapeHTML(p.display_name)+' · '+escapeHTML(p.campus)+'</option>').join('');}
-$('sendBtn').onclick=async()=>{if(!currentUser){showTab('auth');status('authStatus','Please log in before sending a letter.','error');return;}const recipient_id=$('recipient').value,subject=$('subject').value.trim(),message=$('message').value.trim();if(!recipient_id||!subject||!message){status('composeStatus','Choose a friend and enter a subject and message.','error');return;}status('composeStatus','Sending your letter…');const {error}=await db.from('santa_letters').insert({sender_id:currentUser.id,recipient_id,subject,message,is_public:$('sharePublic').checked});if(error){status('composeStatus','Could not send: '+error.message,'error');return;}$('message').value='';$('sharePublic').checked=false;status('composeStatus','Your Christmas letter has been sent! 🎄','ok');};
-async function loadPublic(){status('publicStatus','Loading public wishes…');const {data,error}=await db.from('santa_public_wishes').select('subject,message,created_at').order('created_at',{ascending:false});if(error){status('publicStatus','The public wishes wall is temporarily unavailable. Please refresh later.','error');return;}const host=$('publicEnvelopes');host.innerHTML='';$('openedWish').classList.add('hidden');if(!data?.length){status('publicStatus','No public wishes yet. Be the first to share some Christmas magic! 🎁');return;}status('publicStatus',data.length+' Christmas wish'+(data.length===1?'':'es')+' shared anonymously.');data.forEach((w,i)=>{const card=document.createElement('button');card.className='envelope';card.innerHTML='<span class="env-icon">✉️</span><span class="env-title">A Christmas Wish</span><div class="env-small">Tap to open · #'+(i+1)+'</div>';card.onclick=()=>openWish(w);host.appendChild(card);});}
-function openWish(w){const box=$('openedWish');box.innerHTML='<div class="letter"><div class="from">FROM: Secret Santa 🎅</div><div class="from" style="margin-top:6px">TO: Secret Friend 💌</div><h2 style="text-align:center;margin-top:22px">'+escapeHTML(w.subject||'A Christmas Wish')+'</h2><p>'+escapeHTML(w.message)+'</p><div style="text-align:center;color:#a17b39;font-size:23px">❄️ ✨ 🎄 ✨ ❄️</div><div class="actions" style="justify-content:center"><button class="secondary" id="closeWish">← Back to envelopes</button></div></div>';box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth',block:'center'});$('closeWish').onclick=()=>{box.classList.add('hidden');};}
-async function loadMailbox(){if(!currentUser){status('mailboxStatus','Please log in to open your mailbox.');$('mailList').innerHTML='';return;}status('mailboxStatus','Checking your mailbox…');const {data,error}=await db.from('santa_letters').select('id,sender_id,subject,message,created_at').eq('recipient_id',currentUser.id).eq('status','approved').order('created_at',{ascending:false});if(error){status('mailboxStatus','Could not load mailbox: '+error.message,'error');return;}if(!data?.length){status('mailboxStatus','Your mailbox is empty for now. Check back soon! 💌');$('mailList').innerHTML='';return;}const ids=[...new Set(data.map(x=>x.sender_id))];const {data:people}=await db.from('santa_profiles').select('user_id,display_name').in('user_id',ids);const names=Object.fromEntries((people||[]).map(p=>[p.user_id,p.display_name]));status('mailboxStatus',data.length+' letter'+(data.length===1?'':'s')+' received.');$('mailList').innerHTML=data.map(w=>'<article class="letter"><div class="from">FROM: '+escapeHTML(names[w.sender_id]||'Secret Santa')+'</div><h3 style="margin-top:12px">'+escapeHTML(w.subject)+'</h3><p>'+escapeHTML(w.message)+'</p><div class="muted">'+new Date(w.created_at).toLocaleString()+'</div></article>').join('');}
-db.auth.onAuthStateChange((_event,session)=>{currentUser=session?.user||null;setTimeout(refreshSession,0);});
-refreshSession();loadPublic();
+function setStatus(id,message,type=''){const el=$(id);el.textContent=message;el.className='status '+type;}
+function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function unlocked(){return Date.now()>=UNLOCK_AT;}
+function unlockMessage(){return 'The Christmas magic is almost here! This envelope can be opened on December 24, 2026.';}
+$('letterForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const sender_name=$('senderName').value.trim(),recipient_name=$('recipientName').value.trim(),subject=$('subject').value.trim(),message=$('message').value.trim(),reveal_sender=$('revealSender').checked;
+ if(!sender_name||!recipient_name||!subject||!message){setStatus('formStatus','Please complete every field before sending.','error');return;}
+ if(message.length>3000){setStatus('formStatus','Please keep your letter under 3,000 characters.','error');return;}
+ $('sendButton').disabled=true;setStatus('formStatus','Sealing your Christmas letter…');
+ const {error}=await db.from('santa_guest_letters').insert({sender_name,recipient_name,subject,message,reveal_sender});
+ $('sendButton').disabled=false;
+ if(error){setStatus('formStatus','Your letter could not be sent: '+error.message,'error');return;}
+ $('letterForm').reset();$('subject').value='A Christmas Wish';
+ setStatus('formStatus','Your letter has been sealed and added to the Christmas wall. Thank you for sharing kindness! 🎄','ok');
+ await loadEnvelopes();
+});
+async function loadEnvelopes(){
+ setStatus('wallStatus','Loading envelopes…');$('openedLetter').innerHTML='';
+ const {data,error}=await db.from('santa_guest_envelopes').select('id,recipient_name,created_at,opens_at').order('created_at',{ascending:false});
+ if(error){setStatus('wallStatus','The envelope wall is temporarily unavailable. Please try refreshing.','error');return;}
+ const host=$('envelopes');host.innerHTML='';
+ if(!data||data.length===0){setStatus('wallStatus','No letters yet. Be the first to send a little Christmas joy! 🎁');host.innerHTML='<div class="empty">Your first envelope is waiting to be written.</div>';return;}
+ setStatus('wallStatus',data.length+' sealed envelope'+(data.length===1?'':'s')+' on the wall.');
+ data.forEach((item,index)=>{
+  const button=document.createElement('button');button.type='button';button.className='envelope';button.disabled=!unlocked();
+  button.innerHTML='<span class="envicon">✉️</span><div class="to">TO: '+esc(item.recipient_name)+'</div><div class="from">FROM: Secret Santa 🎅</div><div class="lock">'+(unlocked()?'🎄 Tap to open':'🔒 Opens Christmas Eve')+'</div>';
+  button.addEventListener('click',()=>openLetter(item.id));
+  host.appendChild(button);
+ });
+}
+async function openLetter(id){
+ if(!unlocked()){setStatus('wallStatus',unlockMessage());return;}
+ setStatus('wallStatus','Opening your Christmas card…');
+ const {data,error}=await db.from('santa_guest_open_letters').select('id,recipient_name,from_label,subject,message,created_at').eq('id',id).maybeSingle();
+ if(error||!data){setStatus('wallStatus','This Christmas card is not available yet. Refresh the wall and try again.','error');return;}
+ const box=$('openedLetter');
+ box.innerHTML='<article class="letter"><div class="lettertop">❄ ✦ 🎄 ✦ ❄</div><div class="lettermeta">FROM: '+esc(data.from_label)+'</div><div class="lettermeta">TO: '+esc(data.recipient_name)+' 💌</div><h3>'+esc(data.subject)+'</h3><div class="letterbody">'+esc(data.message)+'</div><div class="lettertop" style="margin-top:24px;margin-bottom:0">✨ Merry Christmas ✨</div><div class="actions" style="justify-content:center"><button class="secondary" id="closeLetter" type="button">← Back to envelopes</button></div></article>';
+ $('closeLetter').addEventListener('click',()=>{box.innerHTML='';});
+ box.scrollIntoView({behavior:'smooth',block:'center'});
+}
+$('refreshButton').addEventListener('click',loadEnvelopes);
+loadEnvelopes();
 </script>
-</body></html>
+</body>
+</html>
