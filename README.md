@@ -1,6 +1,6 @@
-# COM-FSM Secret Santa 2026 🎄
+# Island Christmas Secret Santa 2026 🎄
 
-A public Christmas letter wall for COM-FSM students and staff.
+A festive public Christmas letter wall for the island community.
 
 ## Website
 https://islandmonkey691.github.io/COM-FSM-Secret-Santa-2026/
