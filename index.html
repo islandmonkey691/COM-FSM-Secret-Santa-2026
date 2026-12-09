@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 10% 10%,#fff 0,#fff8eb 42%,#eaf1e8 100%)}
 header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:linear-gradient(135deg,#103728,#1d5b43);position:relative;overflow:hidden}
 header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55}header:before{left:8%;top:16px}header:after{right:9%;bottom:12px}
-h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}.hero-cta{display:inline-flex;margin-top:19px;padding:12px 22px;border-radius:999px;background:#f5dfad;color:#173d2e;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 16px #0002}.hero-cta:hover{background:#fff0cb;transform:translateY(-1px)}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}.countdown{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:9px 16px;border:1px solid #e4c47788;border-radius:999px;background:#ffffff12;color:#ffe6ad;font:700 13px Arial,sans-serif;letter-spacing:.5px}.countdown strong{font-size:19px;color:#fff}.hero-cta{display:inline-flex;margin-top:19px;padding:12px 22px;border-radius:999px;background:#f5dfad;color:#173d2e;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 16px #0002}.hero-cta:hover{background:#fff0cb;transform:translateY(-1px)}
 .wrap{width:min(1050px,93%);margin:26px auto 55px}.intro{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;font:15px/1.75 Arial,sans-serif;color:#45564b}.intro b{color:var(--green);font-size:16px}.intro .closing{display:block;margin-top:9px;color:#8b343b;font-weight:700}
 .columns{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;margin-top:18px}#send-letter{display:none}#send-letter.show{display:block}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 12px 32px #47321a0c}
 h2{font-size:25px;color:var(--green);margin:0 0 9px}h3{color:var(--green);margin:0 0 10px}.muted{font:13px/1.55 Arial,sans-serif;color:var(--muted)}
@@ -27,7 +27,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 </style>
 </head>
 <body>
-<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><button class="hero-cta" id="showLetterButton" type="button" aria-controls="send-letter" aria-expanded="false">✉️ Send a Christmas Letter</button></header>
+<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><div class="countdown" id="christmasCountdown" role="status" aria-live="polite">🎄 <strong>—</strong> DAYS UNTIL CHRISTMAS EVE</div><br><button class="hero-cta" id="showLetterButton" type="button" aria-controls="send-letter" aria-expanded="false">✉️ Send a Christmas Letter</button></header>
 <main class="wrap">
 <div class="intro">💌 <b>Share the Joy of Christmas!</b><br>Christmas is a season of kindness, love, and giving. Send a heartfelt letter, share a little encouragement, or surprise someone with a thoughtful Christmas wish. A few kind words can brighten someone's day and make this holiday season even more special.<span class="closing">Every envelope holds a little Christmas magic, waiting to be discovered on Christmas Eve. ❤️<br>Let kindness be your gift, and let the Christmas spirit bring us closer together! ✨</span></div>
 <div class="columns">
@@ -64,7 +64,7 @@ const UNLOCK_AT=Date.parse('2026-12-23T13:00:00Z'); // Dec 24, 2026 at 12:00 AM 
 const $=id=>document.getElementById(id);
 function setStatus(id,message,type=''){const el=$(id);el.textContent=message;el.className='status '+type;}
 function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function unlocked(){return Date.now()>=UNLOCK_AT;}
+function unlocked(){return Date.now()>=UNLOCK_AT;}\nfunction updateCountdown(){\n const el=$('christmasCountdown');\n if(unlocked()){el.innerHTML='🎄 <strong>IT’S HERE!</strong> CHRISTMAS LETTERS ARE OPEN';return;}\n const days=Math.ceil((UNLOCK_AT-Date.now())/86400000);\n el.innerHTML='🎄 <strong>'+days+'</strong> '+(days===1?'DAY':'DAYS')+' UNTIL CHRISTMAS EVE';\n}\nupdateCountdown();\nsetInterval(updateCountdown,60000);
 function unlockMessage(){return 'The Christmas magic is almost here! This envelope can be opened on December 24, 2026.';}
 function toggleLetterForm(show){
  const panel=$('send-letter'),trigger=$('showLetterButton');
