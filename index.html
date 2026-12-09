@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 10% 10%,#fff 0,#fff8eb 42%,#eaf1e8 100%)}
 header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:linear-gradient(135deg,#103728,#1d5b43);position:relative;overflow:hidden}
 header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55}header:before{left:8%;top:16px}header:after{right:9%;bottom:12px}
-h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}.hero-cta{display:inline-flex;margin-top:19px;padding:12px 22px;border-radius:999px;background:#f5dfad;color:#173d2e;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 16px #0002}.hero-cta:hover{background:#fff0cb;transform:translateY(-1px)}
 .wrap{width:min(1050px,93%);margin:26px auto 55px}.intro{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;font:15px/1.75 Arial,sans-serif;color:#45564b}.intro b{color:var(--green);font-size:16px}.intro .closing{display:block;margin-top:9px;color:#8b343b;font-weight:700}
 .columns{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.5fr);gap:18px;align-items:start;margin-top:18px}.panel{background:#fffdf9;border:1px solid var(--line);border-radius:19px;padding:22px;box-shadow:0 12px 32px #47321a0c}
 h2{font-size:25px;color:var(--green);margin:0 0 9px}h3{color:var(--green);margin:0 0 10px}.muted{font:13px/1.55 Arial,sans-serif;color:var(--muted)}
@@ -19,15 +19,15 @@ label{display:block;margin:13px 0 6px;font:700 13px Arial,sans-serif;color:#4556
 input:focus,textarea:focus,button:focus{outline:3px solid #d6ad5c80;outline-offset:2px}
 .check{display:flex;gap:9px;align-items:flex-start;margin-top:15px;font:13px/1.5 Arial,sans-serif;color:#45564b}.check input{width:auto;margin:2px 0 0;flex:none}
 button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-serif;cursor:pointer}.primary{background:var(--green);color:white}.secondary{background:#f0e7d8;color:var(--green)}button:disabled{opacity:.58;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.status{font:13px/1.5 Arial,sans-serif;margin-top:12px;color:#65746a}.status.error{color:#a12b32}.status.ok{color:#1b6947}
-.wallhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:18px}
-.envelope{width:100%;min-height:184px;border:1px solid #e4cfa8;border-radius:15px;background:linear-gradient(155deg,#fffdf8,#f3e5cf);padding:16px 12px;text-align:center;box-shadow:0 7px 18px #42290e10;transition:transform .18s}.envelope:not(:disabled):hover{transform:translateY(-3px)}
-.envicon{display:block;font-size:48px;margin:2px 0 8px}.to{font:700 14px Arial,sans-serif;color:#7d292f;overflow-wrap:anywhere}.from{font:12px Arial,sans-serif;color:#756e61;margin-top:7px}.lock{font:12px Arial,sans-serif;color:#96743a;margin-top:10px}
+.wallhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.dashboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 5px}.stat{padding:13px 12px;border:1px solid #eadfc9;border-radius:13px;background:linear-gradient(145deg,#fffaf0,#f5ead7);min-width:0}.stat-icon{font-size:19px}.stat-value{display:block;margin-top:5px;color:var(--green);font:700 21px Arial,sans-serif}.stat-label{display:block;margin-top:4px;color:#7a796d;font:11px/1.35 Arial,sans-serif}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:11px;margin-top:14px}
+.envelope{width:100%;min-height:154px;border:1px solid #e4cfa8;border-radius:15px;background:linear-gradient(155deg,#fffdf8,#f3e5cf);padding:16px 12px;text-align:center;box-shadow:0 7px 18px #42290e10;transition:transform .18s}.envelope:not(:disabled):hover{transform:translateY(-3px)}
+.envicon{display:block;font-size:37px;margin:0 0 5px}.to{font:700 14px Arial,sans-serif;color:#7d292f;overflow-wrap:anywhere}.from{font:12px Arial,sans-serif;color:#756e61;margin-top:7px}.lock{font:12px Arial,sans-serif;color:#96743a;margin-top:10px}
 .empty{padding:25px 10px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}.letter{max-width:650px;margin:20px auto 0;padding:26px;background:#fffaf0;border:1px solid #e5d2aa;border-radius:15px;box-shadow:0 10px 30px #30201012}.lettertop{text-align:center;color:#b58a42;letter-spacing:7px;margin-bottom:18px}.lettermeta{font:13px/1.7 Arial,sans-serif;color:#8c3036;font-weight:bold}.letter h3{text-align:center;margin:22px 0}.letterbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75}.foot{text-align:center;color:#7c887f;font:12px Arial,sans-serif;margin:28px 0}
-@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:18px}.wrap{width:94%}}
+@media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:18px}.wrap{width:94%}}@media(max-width:420px){.dashboard{gap:7px}.stat{padding:10px 8px}.stat-value{font-size:18px}.stat-label{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div></header>
+<header><div style="font-size:25px">🎄 ✨ 🎁 ✨ 🎄</div><h1>COM-FSM Secret Santa</h1><div class="sub">A little kindness makes the season brighter · 2026</div><a class="hero-cta" href="#send-letter">✉️ Send a Christmas Letter</a></header>
 <main class="wrap">
 <div class="intro">💌 <b>Share the Joy of Christmas!</b><br>Christmas is a season of kindness, love, and giving. Send a heartfelt letter, share a little encouragement, or surprise someone with a thoughtful Christmas wish. A few kind words can brighten someone's day and make this holiday season even more special.<span class="closing">Every envelope holds a little Christmas magic, waiting to be discovered on Christmas Eve. ❤️<br>Let kindness be your gift, and let the Christmas spirit bring us closer together! ✨</span></div>
 <div class="columns">
@@ -50,8 +50,7 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 </section>
 <section class="panel">
 <div class="wallhead"><div><h2>🎄 Christmas Envelope Wall</h2><div class="muted">Every envelope is sealed until December 24, 2026.</div></div><button class="secondary" id="refreshButton" type="button">↻ Refresh</button></div>
-<div id="wallStatus" class="status" role="status" aria-live="polite">Loading envelopes…</div>
-<div id="envelopes" class="grid"></div>
+<div class="dashboard" aria-label="Christmas Secret Santa dashboard"><div class="stat"><span class="stat-icon">💌</span><span class="stat-value" id="totalLetters">—</span><span class="stat-label">Christmas letters</span></div><div class="stat"><span class="stat-icon">🔒</span><span class="stat-value" id="sealedLetters">—</span><span class="stat-label">Sealed envelopes</span></div><div class="stat"><span class="stat-icon">🎄</span><span class="stat-value" id="openingDate">Dec 24</span><span class="stat-label">Christmas Eve opening</span></div></div><div id="wallStatus" class="status" role="status" aria-live="polite">Loading envelopes…</div><div id="envelopes" class="grid"></div>
 <div id="openedLetter"></div>
 </section>
 </div>
@@ -84,12 +83,12 @@ async function loadEnvelopes(){
  setStatus('wallStatus','Loading envelopes…');$('openedLetter').innerHTML='';
  const {data,error}=await db.from('santa_guest_envelopes').select('id,recipient_name,created_at,opens_at').order('created_at',{ascending:false});
  if(error){setStatus('wallStatus','The envelope wall is temporarily unavailable. Please try refreshing.','error');return;}
- const host=$('envelopes');host.innerHTML='';
+ const host=$('envelopes');host.innerHTML='';$('totalLetters').textContent=String(data?.length||0);$('sealedLetters').textContent=String(unlocked()?0:(data?.length||0));$('openingDate').textContent=unlocked()?'Open now':'Dec 24';
  if(!data||data.length===0){setStatus('wallStatus','No letters yet. Be the first to send a little Christmas joy! 🎁');host.innerHTML='<div class="empty">Your first envelope is waiting to be written.</div>';return;}
- setStatus('wallStatus',data.length+' sealed envelope'+(data.length===1?'':'s')+' on the wall.');
+ setStatus('wallStatus',unlocked()?'Your Christmas letters are ready to open!':data.length+' little Christmas surprises are waiting safely sealed.');
  data.forEach((item,index)=>{
   const button=document.createElement('button');button.type='button';button.className='envelope';button.disabled=!unlocked();
-  button.innerHTML='<span class="envicon">✉️</span><div class="to">TO: '+esc(item.recipient_name)+'</div><div class="from">FROM: Secret Santa 🎅</div><div class="lock">'+(unlocked()?'🎄 Tap to open':'🔒 Opens Christmas Eve')+'</div>';
+  button.innerHTML='<span class="envicon">💌</span><div class="to">TO: '+esc(item.recipient_name)+'</div><div class="from">A message from Secret Santa</div><div class="lock">'+(unlocked()?'🎄 Tap to open':'🔒 Sealed until Dec 24')+'</div>';
   button.addEventListener('click',()=>openLetter(item.id));
   host.appendChild(button);
  });
