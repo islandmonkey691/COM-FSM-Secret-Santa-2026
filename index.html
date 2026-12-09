@@ -71,15 +71,17 @@ function pohnpeiDateParts(date){
 }
 function updateCountdown(){
  const el=$('christmasCountdown');
- if(unlocked()){el.innerHTML='🎄 <strong>IT’S HERE!</strong> CHRISTMAS LETTERS ARE OPEN';return;}
- const today=pohnpeiDateParts(new Date());
- const christmasEve=Date.UTC(2026,11,24);
- const todayUtc=Date.UTC(today.year,today.month-1,today.day);
- const days=Math.max(0,Math.round((christmasEve-todayUtc)/86400000));
- el.innerHTML='🎄 <strong>'+days+'</strong> '+(days===1?'DAY':'DAYS')+' UNTIL CHRISTMAS EVE';
+ const remaining=UNLOCK_AT-Date.now();
+ if(remaining<=0){el.innerHTML='🎄 <strong>IT’S HERE!</strong> CHRISTMAS LETTERS ARE OPEN';return;}
+ const days=Math.floor(remaining/86400000);
+ const hours=Math.floor((remaining%86400000)/3600000);
+ const minutes=Math.floor((remaining%3600000)/60000);
+ const seconds=Math.floor((remaining%60000)/1000);
+ const pad=value=>String(value).padStart(2,'0');
+ el.innerHTML='🎄 <strong>'+days+'</strong> DAYS <strong>'+pad(hours)+'</strong> HRS <strong>'+pad(minutes)+'</strong> MIN <strong>'+pad(seconds)+'</strong> SEC UNTIL CHRISTMAS EVE';
 }
 updateCountdown();
-setInterval(updateCountdown,60000);
+setInterval(updateCountdown,1000);
 function unlockMessage(){return 'The Christmas magic is almost here! This envelope can be opened on December 24, 2026.';}
 function toggleLetterForm(show){
  const panel=$('send-letter'),trigger=$('showLetterButton');
