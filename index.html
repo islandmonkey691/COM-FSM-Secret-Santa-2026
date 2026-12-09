@@ -33,6 +33,16 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 .envicon{display:block;font-size:37px;margin:0 0 5px}.to{font:700 14px Arial,sans-serif;color:#7d292f;overflow-wrap:anywhere}.from{font:12px Arial,sans-serif;color:#756e61;margin-top:7px}.lock{font:12px Arial,sans-serif;color:#96743a;margin-top:10px}
 .empty{padding:25px 10px;text-align:center;color:var(--muted);font:14px Arial,sans-serif}.letter{max-width:650px;margin:20px auto 0;padding:26px;background:#fffaf0;border:1px solid #e5d2aa;border-radius:15px;box-shadow:0 10px 30px #30201012}.lettertop{text-align:center;color:#b58a42;letter-spacing:7px;margin-bottom:18px}.lettermeta{font:13px/1.7 Arial,sans-serif;color:#8c3036;font-weight:bold}.letter h3{text-align:center;margin:22px 0}.letterbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.75}.foot{text-align:center;color:#7c887f;font:12px Arial,sans-serif;margin:28px 0}
 @media(max-width:760px){.columns{grid-template-columns:1fr}.panel{padding:18px}.wrap{width:94%}}@media(max-width:420px){.dashboard{gap:7px}.stat{padding:10px 8px}.stat-value{font-size:18px}.stat-label{font-size:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.delivery-options{display:grid;gap:9px;margin-top:9px}
+.delivery-option{display:flex;align-items:flex-start;gap:11px;margin:0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;cursor:pointer}
+.delivery-option:has(input:checked){border-color:var(--green2);background:#edf5ed;box-shadow:0 0 0 1px #205d4520}
+.delivery-option input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--green2);flex:0 0 auto}
+.delivery-option span{display:grid;gap:4px}.delivery-option b{font-size:14px;color:var(--green)}
+.delivery-option small{font-size:12px;line-height:1.45;color:var(--muted);font-weight:normal}
+.email-field{margin-top:10px;padding:13px;border-radius:12px;background:#f7f4eb;border:1px solid var(--line)}
+.field-note{font:12px/1.55 Arial,sans-serif;color:var(--muted);margin:8px 0 0}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -42,18 +52,30 @@ button{border:0;border-radius:999px;padding:12px 17px;font:700 14px Arial,sans-s
 <div class="columns">
 <section class="panel" id="send-letter">
 <h2>✉️ Send a Letter</h2>
-<p class="muted">Fill in the names and your Christmas message. Please make sure the recipient's name is spelled correctly.</p>
+<p class="muted">Write your Christmas message, then choose how you'd like your letter delivered. Every submission is reviewed by Student Life first.</p>
 <form id="letterForm">
 <label for="senderName">Your name (sender)</label>
 <input id="senderName" maxlength="120" autocomplete="name" required placeholder="Your first and last name">
 <label for="recipientName">To — recipient's name</label>
 <input id="recipientName" maxlength="120" required placeholder="Who is this letter for?">
+<label for="deliveryMode">How should your letter be delivered?</label>
+<div class="delivery-options" role="radiogroup" aria-label="Letter delivery method">
+<label class="delivery-option"><input type="radio" name="deliveryMode" value="public" checked><span><b>🌟 Public Wall</b><small>Display a sealed envelope on the Christmas wall.</small></span></label>
+<label class="delivery-option"><input type="radio" name="deliveryMode" value="private"><span><b>💌 Private Email</b><small>Send the letter directly to the recipient's email.</small></span></label>
+<label class="delivery-option"><input type="radio" name="deliveryMode" value="both"><span><b>🎄 Both</b><small>Show a sealed public envelope and send a private email.</small></span></label>
+</div>
+<div id="recipientEmailWrap" class="email-field hidden">
+<label for="recipientEmail">Recipient's email address</label>
+<input id="recipientEmail" type="email" maxlength="254" autocomplete="email" placeholder="name@example.com">
+<p class="field-note">🔒 This email address is private. It will only be visible to authorized administrators and will never appear on the public wall.</p>
+</div>
 <label for="subject">Letter title</label>
 <input id="subject" maxlength="120" value="A Christmas Wish" required>
 <label for="message">Your Christmas letter</label>
 <textarea id="message" maxlength="3000" required placeholder="Write a kind note, a Christmas wish, or a few words to brighten someone's day…"></textarea>
-<label class="check"><input id="revealSender" type="checkbox"><span><b>Reveal my name on Christmas Eve.</b><br>If checked, your name will appear as the sender when this public Christmas card opens. If unchecked, you will remain “Secret Santa.”</span></label>
-<div class="actions"><button class="primary" id="sendButton" type="submit">Seal & Send 🎁</button><button class="secondary" id="cancelLetterButton" type="button">Close</button></div>
+<label class="check"><input id="revealSender" type="checkbox"><span><b>Reveal my name on Christmas Eve.</b><br>For Public Wall or Both, your name can appear on the public card when it opens. Otherwise, you remain “Secret Santa.”</span></label>
+<p class="field-note">🎁 All letters stay private while pending review. Email delivery is being prepared; choosing an email option saves your preference but does not send or schedule an email yet.</p>
+<div class="actions"><button class="primary" id="sendButton" type="submit">Submit for Review 🎁</button><button class="secondary" id="cancelLetterButton" type="button">Close</button></div>
 <div id="formStatus" class="status" role="status" aria-live="polite"></div>
 </form>
 </section>
@@ -102,17 +124,30 @@ function toggleLetterForm(show){
 }
 $('showLetterButton').addEventListener('click',()=>toggleLetterForm(!$('send-letter').classList.contains('show')));
 $('cancelLetterButton').addEventListener('click',()=>toggleLetterForm(false));
+function selectedDeliveryMode(){return document.querySelector('input[name="deliveryMode"]:checked')?.value||'public';}
+function updateDeliveryFields(){
+ const mode=selectedDeliveryMode(),needsEmail=mode==='private'||mode==='both';
+ $('recipientEmailWrap').classList.toggle('hidden',!needsEmail);
+ $('recipientEmail').required=needsEmail;
+ if(!needsEmail)$('recipientEmail').value='';
+}
+document.querySelectorAll('input[name="deliveryMode"]').forEach(input=>input.addEventListener('change',updateDeliveryFields));
+updateDeliveryFields();
 $('letterForm').addEventListener('submit',async event=>{
  event.preventDefault();
- const sender_name=$('senderName').value.trim(),recipient_name=$('recipientName').value.trim(),subject=$('subject').value.trim(),message=$('message').value.trim(),reveal_sender=$('revealSender').checked;
- if(!sender_name||!recipient_name||!subject||!message){setStatus('formStatus','Please complete every field before sending.','error');return;}
+ const sender_name=$('senderName').value.trim(),recipient_name=$('recipientName').value.trim(),subject=$('subject').value.trim(),message=$('message').value.trim(),reveal_sender=$('revealSender').checked,delivery_mode=selectedDeliveryMode();
+ const recipient_email=$('recipientEmail').value.trim();
+ if(!sender_name||!recipient_name||!subject||!message){setStatus('formStatus','Please complete every required field before submitting.','error');return;}
+ if((delivery_mode==='private'||delivery_mode==='both')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient_email)){setStatus('formStatus','Enter a valid recipient email address for private delivery.','error');return;}
  if(message.length>3000){setStatus('formStatus','Please keep your letter under 3,000 characters.','error');return;}
- $('sendButton').disabled=true;setStatus('formStatus','Sealing your Christmas letter…');
- const {error}=await db.from('santa_guest_letters').insert({sender_name,recipient_name,subject,message,reveal_sender});
+ $('sendButton').disabled=true;setStatus('formStatus','Submitting your Christmas letter for review…');
+ const payload={sender_name,recipient_name,subject,message,reveal_sender,delivery_mode,recipient_email:delivery_mode==='public'?null:recipient_email};
+ const {error}=await db.from('santa_guest_letters').insert(payload);
  $('sendButton').disabled=false;
- if(error){setStatus('formStatus','Your letter could not be sent: '+error.message,'error');return;}
- $('letterForm').reset();$('subject').value='A Christmas Wish';
- setStatus('formStatus','Your letter has been submitted for Student Life review. Once approved, it will appear as a sealed envelope. Thank you for sharing kindness! 🎄','ok');
+ if(error){setStatus('formStatus','Your letter could not be submitted: '+error.message,'error');return;}
+ $('letterForm').reset();$('subject').value='A Christmas Wish';updateDeliveryFields();
+ const deliveryText=delivery_mode==='public'?'Your letter will be considered for the public Christmas wall.':delivery_mode==='private'?'Your private email delivery preference and address have been saved securely.':'Your public wall and private email delivery preferences have been saved securely.';
+ setStatus('formStatus','Your letter is pending Student Life review. '+deliveryText+' Email sending is not active yet. Thank you for sharing Christmas kindness! 🎄','ok');
  await loadEnvelopes();
 });
 async function loadEnvelopes(){
