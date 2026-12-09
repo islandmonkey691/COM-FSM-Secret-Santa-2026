@@ -1,22 +1,23 @@
 # COM-FSM Secret Santa 2026 🎄
 
-A student Christmas letter website hosted with GitHub Pages.
+A public Christmas letter wall for COM-FSM students and staff.
 
 ## Website
 https://islandmonkey691.github.io/COM-FSM-Secret-Santa-2026/
 
-## Features
-- Student account sign-up and login
-- Student directory and recipient selection
-- Private mailbox: recipients can see who sent their letter
-- Optional public sharing
-- Public Christmas Wishes Wall with envelope-style cards
-- Public posts show only “From: Secret Santa” and “To: Secret Friend”; names and account details are not displayed
+## How it works
+- No login or account creation is required.
+- Students and staff enter their name, the recipient's name, a title, and their Christmas message.
+- The public wall displays sealed envelopes with the recipient's name and “From: Secret Santa.”
+- Letters cannot be opened until Christmas Eve: December 24, 2026 (Pohnpei time).
+- Senders may optionally choose to reveal their name publicly when the card opens. If they do not opt in, the sender remains “Secret Santa.”
+- The envelope listing is public; letter contents and any opted-in sender-name reveal are available only through the post-unlock view.
 
 ## Hosting and data
-- Frontend: GitHub Pages (main branch, root folder)
-- Authentication and database: Supabase
-- Never put a Supabase service-role key or other server secret in this public repository. The frontend uses only the publishable key.
+- Frontend: GitHub Pages (main branch, root folder).
+- Database: Supabase.
+- The browser uses the Supabase publishable key only. Never place a Supabase service-role key or other server secret in this public repository.
+- The database keeps sender names and letter contents out of the public envelope listing until the unlock date.
 
 ## Deploy
-GitHub Pages should be configured under Settings → Pages → Deploy from a branch → main → /(root). Changes committed to index.html publish automatically after GitHub Pages finishes its build.
+GitHub Pages is enabled for this repository. Changes committed to index.html publish automatically after GitHub Pages finishes its build.
