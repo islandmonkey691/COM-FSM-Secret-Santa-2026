@@ -176,8 +176,8 @@ async function loadLetters(){
 }
 async function updateLetter(card,nextStatus){
  const id=card.dataset.id;
-  ''+
- if(!values.subject||!values.message){status('dashStatus','Recipient, title and message must not be empty.','error');return;}
+ const values={subject:card.querySelector('[data-field="subject"]').value.trim(),message:card.querySelector('[data-field="message"]').value.trim()};
+ if(!values.subject||!values.message){status('dashStatus','Title and message must not be empty.','error');return;}
  const patch={...values,moderated_at:new Date().toISOString(),moderated_by:currentUser.email};
  if(nextStatus)patch.moderation_status=nextStatus;
  const buttons=card.querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
