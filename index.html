@@ -8,8 +8,16 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--green:#123c2d;--green2:#205d45;--red:#a52f39;--cream:#fff9ee;--gold:#d6ad5c;--ink:#26372e;--muted:#78847c;--line:#eadfce}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(circle at 10% 10%,#fff 0,#fff8eb 42%,#eaf1e8 100%)}
-header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:linear-gradient(135deg,#103728,#1d5b43);position:relative;overflow:hidden}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;position:relative;background:radial-gradient(ellipse at 12% 12%,#fff 0,transparent 34%),radial-gradient(ellipse at 88% 38%,#e2efdf 0,transparent 38%),linear-gradient(135deg,#fff9ee 0%,#f7f0df 48%,#e7f0e6 100%);background-attachment:fixed}
+body:before,body:after{content:"";position:fixed;inset:-120px;pointer-events:none;z-index:0;background-repeat:repeat;background-size:230px 230px;background-image:radial-gradient(3px 3px at 24px 36px,#fff 98%,transparent),radial-gradient(2px 2px at 118px 92px,#fff9df 98%,transparent),radial-gradient(2px 2px at 184px 178px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 72px 198px,#fff 98%,transparent);opacity:.72;animation:snowfall 22s linear infinite}
+body:after{background-size:310px 310px;background-position:90px 40px;opacity:.42;animation:snowfall 34s linear infinite reverse}
+@keyframes snowfall{from{transform:translate3d(0,-30px,0)}to{transform:translate3d(35px,90px,0)}}
+header,.wrap{position:relative;z-index:1}
+header{padding:34px 16px 32px;text-align:center;color:#fff8e9;background:radial-gradient(ellipse at 50% -35%,#4b8a61 0,transparent 62%),linear-gradient(135deg,#0c3025,#1d5b43 58%,#123b2e);position:relative;overflow:hidden;box-shadow:0 8px 28px #153c2b26}
+header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55;animation:twinkle 3.2s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.28;transform:scale(.86) rotate(-8deg)}to{opacity:.9;transform:scale(1.08) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){body:before,body:after,header:before,header:after{animation:none}}
 header:before,header:after{content:"✦";position:absolute;color:#e4c477;font-size:54px;opacity:.55}header:before{left:8%;top:16px}header:after{right:9%;bottom:12px}
 h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.sub{font:14px Arial,sans-serif;color:#e8ddc8}.countdown{display:inline-flex;align-items:center;gap:8px;margin-top:15px;padding:9px 16px;border:1px solid #e4c47788;border-radius:999px;background:#ffffff12;color:#ffe6ad;font:700 13px Arial,sans-serif;letter-spacing:.5px}.countdown strong{font-size:19px;color:#fff}.hero-cta{display:inline-flex;margin-top:19px;padding:12px 22px;border-radius:999px;background:#f5dfad;color:#173d2e;text-decoration:none;font:700 14px Arial,sans-serif;box-shadow:0 5px 16px #0002}.hero-cta:hover{background:#fff0cb;transform:translateY(-1px)}
 .wrap{width:min(1050px,93%);margin:26px auto 55px}.intro{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:#fffdf8;font:15px/1.75 Arial,sans-serif;color:#45564b}.intro b{color:var(--green);font-size:16px}.intro .closing{display:block;margin-top:9px;color:#8b343b;font-weight:700}
